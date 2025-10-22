@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RiCore Favicon Generator</title>
+</head>
+<body>
+    <h2>RiCore Favicon Generator</h2>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <br><br>
+    <button onclick="downloadICO()">Download favicon.ico (32x32)</button>
+    <button onclick="downloadPNG()">Download icon.png (512x512)</button>
+    <button onclick="downloadApple()">Download apple-icon.png (180x180)</button>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Draw RiCore favicon
+        function drawFavicon() {
+            // Dark background
+            ctx.fillStyle = '#0a0a0a';
+            ctx.fillRect(0, 0, 512, 512);
+            
+            // Electric blue gradient circle
+            const gradient = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
+            gradient.addColorStop(0, '#00d4ff');
+            gradient.addColorStop(1, '#0080ff');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(256, 256, 200, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw "RC" text
+            ctx.fillStyle = '#0a0a0a';
+            ctx.font = 'bold 200px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('RC', 256, 270);
+            
+            // Add subtle border
+            ctx.strokeStyle = '#00d4ff';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.arc(256, 256, 200, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        drawFavicon();
+        
+        function downloadICO() {
+            // Create a smaller canvas for .ico
+            const smallCanvas = document.createElement('canvas');
+            smallCanvas.width = 32;
+            smallCanvas.height = 32;
+            const smallCtx = smallCanvas.getContext('2d');
+            smallCtx.drawImage(canvas, 0, 0, 32, 32);
+            
+            smallCanvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'favicon.ico';
+                a.click();
+            });
+        }
+        
+        function downloadPNG() {
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'icon.png';
+                a.click();
+            });
+        }
+        
+        function downloadApple() {
+            const appleCanvas = document.createElement('canvas');
+            appleCanvas.width = 180;
+            appleCanvas.height = 180;
+            const appleCtx = appleCanvas.getContext('2d');
+            appleCtx.drawImage(canvas, 0, 0, 180, 180);
+            
+            appleCanvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'apple-icon.png';
+                a.click();
+            });
+        }
+    </script>
+</body>
+</html>
